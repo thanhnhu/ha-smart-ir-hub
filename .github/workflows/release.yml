@@ -1,0 +1,21 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 publishes a release, which HACS offers as a version.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Smart IR Hub ${GITHUB_REF_NAME#v}" \
+            --notes "Features and installation: see README.md (Tiếng Việt: README.vi.md)."

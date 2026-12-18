@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component
+pytest-xdist
+infrared-protocols
+rf-protocols

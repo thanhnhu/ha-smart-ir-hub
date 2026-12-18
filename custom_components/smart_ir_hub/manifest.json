@@ -1,0 +1,14 @@
+{
+  "domain": "smart_ir_hub",
+  "name": "Smart IR Hub",
+  "after_dependencies": ["frontend", "mqtt", "panel_custom", "radio_frequency", "remote"],
+  "codeowners": ["@thanhnhu"],
+  "config_flow": true,
+  "dependencies": ["http", "infrared", "websocket_api"],
+  "documentation": "https://github.com/thanhnhu/ha-smart-ir-hub",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/thanhnhu/ha-smart-ir-hub/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

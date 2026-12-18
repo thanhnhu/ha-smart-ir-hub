@@ -1,0 +1,381 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add device",
+        "menu_options": {
+          "air": "Air and temperature",
+          "media": "Entertainment",
+          "light": "Light",
+          "screen": "Projector screen or curtain",
+          "switch": "Switch",
+          "divider": "──────────────",
+          "more": "More devices (online)",
+          "import": "Paste or import codes",
+          "custom": "Other (learn keys)"
+        }
+      },
+      "find": {
+        "title": "How to find the code set",
+        "menu_options": {
+          "brand": "Choose brand and model",
+          "identify": "Press a key on the remote",
+          "protocol": "By protocol (generated codes)"
+        }
+      },
+      "brand": {
+        "title": "Brand",
+        "data": {
+          "brand": "Brand",
+          "sources": "More sources"
+        },
+        "description": "Online files come from Flipper-IRDB and from the sources below.",
+        "data_description": {
+          "sources": "GitHub repositories with Flipper .ir files, as owner/repo or a link. Type one and press Enter, then Submit to load it."
+        }
+      },
+      "model": {
+        "title": "Model and IR hardware",
+        "data": {
+          "code": "Code set",
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver",
+          "name": "Name",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor",
+          "power_sensor": "Power or on/off sensor"
+        },
+        "data_description": {
+          "receiver": "Optional. With a receiver that hears the appliance's own remote, Home Assistant follows what you press on it.",
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT.",
+          "power_sensor": "Optional. Above 5 W, or on, means running; the state is corrected from it."
+        },
+        "description": "🌐 marks files from the online library (Flipper-IRDB)."
+      },
+      "identify": {
+        "title": "Which hardware",
+        "description": "After you submit, press one key on the remote, pointing at the receiver. For an air conditioner any key works.",
+        "data": {
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT."
+        }
+      },
+      "matches": {
+        "title": "Matching code sets",
+        "description": "{count} code sets have that key.",
+        "data": {
+          "code": "Code set",
+          "name": "Name",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor",
+          "power_sensor": "Power or on/off sensor"
+        },
+        "data_description": {
+          "power_sensor": "Optional. Above 5 W, or on, means running; the state is corrected from it."
+        }
+      },
+      "nothing_found": {
+        "title": "Nothing found",
+        "description": "The receiver heard nothing, or no code set has that key.",
+        "menu_options": {
+          "identify": "Try again",
+          "brand": "Choose brand and model"
+        }
+      },
+      "custom": {
+        "title": "Other (learn keys)",
+        "description": "After adding it, press Configure on the integration page to learn its keys.",
+        "data": {
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver",
+          "name": "Name"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT."
+        }
+      },
+      "test": {
+        "title": "Try the code set",
+        "description": "Code set {code}. Point the transmitter at the appliance and send a test command. Save only if it reacts. If it has a single power button, leave it switched OFF before saving (send the test twice). {result}",
+        "menu_options": {
+          "send_test": "Send test command",
+          "save": "It works, save",
+          "model": "Choose another code set",
+          "matches": "Choose another code set"
+        }
+      },
+      "switch": {
+        "title": "Switch",
+        "menu_options": {
+          "brand": "Choose by brand (online library)",
+          "switch_learn": "Learn from its remote"
+        }
+      },
+      "switch_keys": {
+        "title": "Is there a separate OFF key?",
+        "menu_options": {
+          "learned_save": "No, one key does both: save",
+          "press_off": "Yes, learn the OFF key"
+        }
+      },
+      "silent": {
+        "title": "Nothing heard",
+        "menu_options": {
+          "press_on": "Try again",
+          "press_off": "Try again",
+          "press_open": "Try again",
+          "press_close": "Try again",
+          "press_stop": "Try again"
+        }
+      },
+      "switch_learn": {
+        "title": "Switch",
+        "description": "You will press the key right after this.",
+        "data": {
+          "name": "Name",
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT."
+        }
+      },
+      "screen_learn": {
+        "title": "Screen or curtain",
+        "description": "You will press the key right after this.",
+        "data": {
+          "name": "Name",
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT."
+        }
+      },
+      "screen": {
+        "title": "Screen or curtain",
+        "menu_options": {
+          "brand": "Choose by brand (online library)",
+          "screen_learn": "Learn from its remote"
+        }
+      },
+      "screen_keys": {
+        "title": "Is there a STOP key?",
+        "menu_options": {
+          "press_stop": "Yes, learn it",
+          "learned_save": "No, save"
+        }
+      },
+      "protocol": {
+        "title": "Protocol",
+        "description": "Home Assistant builds every code itself. Choose the protocol your unit uses, then test.",
+        "data": {
+          "code": "Protocol",
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver",
+          "name": "Name",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor",
+          "power_sensor": "Power or on/off sensor"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT.",
+          "power_sensor": "Optional. Above 5 W, or on, means running; the state is corrected from it."
+        }
+      },
+      "import": {
+        "title": "Paste or import codes",
+        "description": "One code (Pronto, Broadlink base64, raw timings), a Flipper .ir file, a SmartIR .json file, or an export from Smart IR Hub.",
+        "data": {
+          "name": "Name",
+          "text": "Code or file contents",
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT."
+        }
+      },
+      "reconfigure": {
+        "title": "Change hardware or code set",
+        "data": {
+          "emitter": "IR transmitter",
+          "receiver": "IR receiver",
+          "code": "Code set",
+          "temperature_sensor": "Room temperature sensor",
+          "humidity_sensor": "Room humidity sensor",
+          "power_sensor": "Power or on/off sensor"
+        },
+        "data_description": {
+          "emitter": "Pick one, or type: a Zigbee2MQTT topic (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) or localtuya:DEVICE_ID:DATA_POINT.",
+          "power_sensor": "Optional. Above 5 W, or on, means running; the state is corrected from it."
+        }
+      },
+      "air": {
+        "title": "Air and temperature",
+        "menu_options": {
+          "climate": "Air conditioner",
+          "fan": "Fan",
+          "air_purifier": "Air purifier or humidifier",
+          "heater": "Heater or fireplace"
+        }
+      },
+      "media": {
+        "title": "Entertainment",
+        "menu_options": {
+          "media_player": "TV",
+          "projector": "Projector",
+          "speaker": "Speaker or soundbar",
+          "receiver": "Amplifier / AV receiver",
+          "box": "Set-top or streaming box",
+          "player": "DVD, Blu-ray or CD player"
+        }
+      }
+    },
+    "progress": {
+      "press_remote": "Press a key on the remote now. Searching can take a minute.",
+      "press_on": "Press the ON (or power) key on the remote now.",
+      "press_off": "Press the OFF key on the remote now.",
+      "press_open": "Press the OPEN (or up) key on the remote now.",
+      "press_close": "Press the CLOSE (or down) key on the remote now.",
+      "press_stop": "Press the STOP key on the remote now."
+    },
+    "error": {
+      "offline": "Could not reach the online library.",
+      "unsupported_file": "No key of this file uses a supported protocol.",
+      "bad_source": "Not a GitHub repository.",
+      "source_offline": "One of the sources could not be read.",
+      "pick_brand": "Choose a brand.",
+      "bad_code": "Not a code or file this integration understands.",
+      "bad_emitter": "Not a transmitter or an MQTT topic."
+    },
+    "abort": {
+      "no_emitter": "No infrared transmitter found. Add one first, for example an ESPHome IR proxy.",
+      "reconfigure_successful": "Changes saved."
+    },
+    "initiate_flow": {
+      "user": "Add device"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Learned keys",
+        "description": "Keys: {keys}. Choose Save when you are done.",
+        "menu_options": {
+          "learn": "Learn a key",
+          "paste": "Paste a code or file",
+          "delete": "Delete keys",
+          "finish": "Save"
+        }
+      },
+      "learn": {
+        "title": "Learn a key",
+        "data": {
+          "name": "Key name"
+        }
+      },
+      "silent": {
+        "title": "Nothing heard",
+        "menu_options": {
+          "learn": "Try again",
+          "init": "Back"
+        }
+      },
+      "delete": {
+        "title": "Delete keys",
+        "data": {
+          "keys": "Keys"
+        }
+      },
+      "paste": {
+        "title": "Paste a code or file",
+        "description": "One code (Pronto, Broadlink base64, raw timings), a Flipper .ir file, a SmartIR .json file, or an export from Smart IR Hub.",
+        "data": {
+          "name": "Key name (for a single code)",
+          "text": "Code or file contents"
+        }
+      }
+    },
+    "progress": {
+      "press_key": "Press \"{key}\" on the remote now."
+    },
+    "abort": {
+      "no_receiver": "This appliance has no IR receiver, so it cannot learn."
+    },
+    "error": {
+      "bad_code": "Not a code or file this integration understands.",
+      "name_needed": "A single code needs a name."
+    }
+  },
+  "entity": {
+    "button": {
+      "power": {
+        "name": "Power"
+      },
+      "speed_cycle": {
+        "name": "Speed"
+      },
+      "oscillate": {
+        "name": "Swing"
+      },
+      "timer": {
+        "name": "Timer"
+      },
+      "rhythm": {
+        "name": "Rhythm"
+      },
+      "brighten": {
+        "name": "Brighter"
+      },
+      "dim": {
+        "name": "Dimmer"
+      },
+      "colder": {
+        "name": "Colder"
+      },
+      "warmer": {
+        "name": "Warmer"
+      },
+      "night": {
+        "name": "Night"
+      },
+      "daylight": {
+        "name": "Daylight"
+      },
+      "flip_state": {
+        "name": "Correct on/off state (sends nothing)"
+      }
+    },
+    "event": {
+      "remote": {
+        "name": "Remote"
+      }
+    },
+    "fan": {
+      "remote_fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "timer": "Timer",
+              "rhythm": "Rhythm"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "sleep_timer": {
+        "name": "Sleep timer"
+      }
+    }
+  },
+  "exceptions": {
+    "no_code": {
+      "message": "This code set has no command for {state}."
+    }
+  }
+}

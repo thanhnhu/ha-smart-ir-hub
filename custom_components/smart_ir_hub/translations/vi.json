@@ -1,0 +1,381 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Thêm thiết bị",
+        "menu_options": {
+          "air": "Không khí & nhiệt độ",
+          "media": "Giải trí",
+          "light": "Đèn",
+          "screen": "Màn chiếu / rèm",
+          "switch": "Công tắc",
+          "divider": "──────────────",
+          "more": "Thiết bị khác trên mạng",
+          "import": "Dán / nhập mã",
+          "custom": "Khác (học lệnh)"
+        }
+      },
+      "find": {
+        "title": "Cách tìm bộ mã",
+        "menu_options": {
+          "brand": "Chọn hãng và model",
+          "identify": "Bấm một nút trên remote",
+          "protocol": "Theo giao thức (tự sinh mã)"
+        }
+      },
+      "brand": {
+        "title": "Hãng",
+        "data": {
+          "brand": "Hãng",
+          "sources": "Thêm nguồn"
+        },
+        "description": "Tệp trên mạng lấy từ Flipper-IRDB và các nguồn bên dưới.",
+        "data_description": {
+          "sources": "Kho GitHub chứa tệp Flipper .ir, dạng owner/repo hoặc đường dẫn. Gõ rồi nhấn Enter, sau đó Gửi để tải."
+        }
+      },
+      "model": {
+        "title": "Model và phần cứng IR",
+        "data": {
+          "code": "Bộ mã",
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR",
+          "name": "Tên thiết bị",
+          "temperature_sensor": "Cảm biến nhiệt độ phòng",
+          "humidity_sensor": "Cảm biến độ ẩm phòng",
+          "power_sensor": "Cảm biến công suất hoặc bật/tắt"
+        },
+        "data_description": {
+          "receiver": "Không bắt buộc. Nếu đầu thu nghe được remote của thiết bị, Home Assistant sẽ cập nhật theo nút bạn bấm.",
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP.",
+          "power_sensor": "Không bắt buộc. Trên 5 W, hoặc on, là đang chạy; trạng thái được chỉnh theo đó."
+        },
+        "description": "🌐 là tệp lấy từ kho trên mạng (Flipper-IRDB)."
+      },
+      "identify": {
+        "title": "Chọn phần cứng",
+        "description": "Sau khi bấm Gửi, hãy bấm một nút trên remote, hướng về đầu thu. Với điều hoà, nút nào cũng được.",
+        "data": {
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP."
+        }
+      },
+      "matches": {
+        "title": "Bộ mã khớp",
+        "description": "Có {count} bộ mã chứa nút đó.",
+        "data": {
+          "code": "Bộ mã",
+          "name": "Tên thiết bị",
+          "temperature_sensor": "Cảm biến nhiệt độ phòng",
+          "humidity_sensor": "Cảm biến độ ẩm phòng",
+          "power_sensor": "Cảm biến công suất hoặc bật/tắt"
+        },
+        "data_description": {
+          "power_sensor": "Không bắt buộc. Trên 5 W, hoặc on, là đang chạy; trạng thái được chỉnh theo đó."
+        }
+      },
+      "nothing_found": {
+        "title": "Không tìm thấy",
+        "description": "Đầu thu không nghe thấy gì, hoặc không bộ mã nào có nút đó.",
+        "menu_options": {
+          "identify": "Thử lại",
+          "brand": "Chọn hãng và model"
+        }
+      },
+      "custom": {
+        "title": "Khác (học lệnh)",
+        "description": "Thêm xong, bấm Cấu hình trên trang integration để học các nút.",
+        "data": {
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR",
+          "name": "Tên thiết bị"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP."
+        }
+      },
+      "test": {
+        "title": "Thử bộ mã",
+        "description": "Bộ mã {code}. Hướng đầu phát về thiết bị rồi gửi lệnh thử. Chỉ lưu khi thiết bị phản ứng. Nếu thiết bị chỉ có một nút nguồn, hãy để nó TẮT trước khi lưu (gửi thử hai lần). {result}",
+        "menu_options": {
+          "send_test": "Gửi lệnh thử",
+          "save": "Chạy đúng, lưu lại",
+          "model": "Chọn bộ mã khác",
+          "matches": "Chọn bộ mã khác"
+        }
+      },
+      "switch": {
+        "title": "Công tắc",
+        "menu_options": {
+          "brand": "Chọn theo hãng (kho trên mạng)",
+          "switch_learn": "Học từ remote"
+        }
+      },
+      "switch_keys": {
+        "title": "Remote có nút TẮT riêng không?",
+        "menu_options": {
+          "learned_save": "Không, một nút cho cả hai: lưu",
+          "press_off": "Có, học nút TẮT"
+        }
+      },
+      "silent": {
+        "title": "Không nghe thấy gì",
+        "menu_options": {
+          "press_on": "Thử lại",
+          "press_off": "Thử lại",
+          "press_open": "Thử lại",
+          "press_close": "Thử lại",
+          "press_stop": "Thử lại"
+        }
+      },
+      "switch_learn": {
+        "title": "Công tắc",
+        "description": "Bước ngay sau đây bạn bấm nút trên remote.",
+        "data": {
+          "name": "Tên thiết bị",
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP."
+        }
+      },
+      "screen_learn": {
+        "title": "Màn chiếu / rèm",
+        "description": "Bước ngay sau đây bạn bấm nút trên remote.",
+        "data": {
+          "name": "Tên thiết bị",
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP."
+        }
+      },
+      "screen": {
+        "title": "Màn chiếu / rèm",
+        "menu_options": {
+          "brand": "Chọn theo hãng (kho trên mạng)",
+          "screen_learn": "Học từ remote"
+        }
+      },
+      "screen_keys": {
+        "title": "Remote có nút DỪNG không?",
+        "menu_options": {
+          "press_stop": "Có, học nút đó",
+          "learned_save": "Không, lưu"
+        }
+      },
+      "protocol": {
+        "title": "Giao thức",
+        "description": "Home Assistant tự tạo mọi mã. Chọn giao thức máy của bạn dùng rồi thử.",
+        "data": {
+          "code": "Giao thức",
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR",
+          "name": "Tên thiết bị",
+          "temperature_sensor": "Cảm biến nhiệt độ phòng",
+          "humidity_sensor": "Cảm biến độ ẩm phòng",
+          "power_sensor": "Cảm biến công suất hoặc bật/tắt"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP.",
+          "power_sensor": "Không bắt buộc. Trên 5 W, hoặc on, là đang chạy; trạng thái được chỉnh theo đó."
+        }
+      },
+      "import": {
+        "title": "Dán / nhập mã",
+        "description": "Một mã (Pronto, Broadlink base64, raw), tệp Flipper .ir, tệp SmartIR .json, hoặc bản xuất từ Smart IR Hub.",
+        "data": {
+          "name": "Tên thiết bị",
+          "text": "Mã hoặc nội dung tệp",
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP."
+        }
+      },
+      "reconfigure": {
+        "title": "Đổi phần cứng hoặc bộ mã",
+        "data": {
+          "emitter": "Đầu phát IR",
+          "receiver": "Đầu thu IR",
+          "code": "Bộ mã",
+          "temperature_sensor": "Cảm biến nhiệt độ phòng",
+          "humidity_sensor": "Cảm biến độ ẩm phòng",
+          "power_sensor": "Cảm biến công suất hoặc bật/tắt"
+        },
+        "data_description": {
+          "emitter": "Chọn một, hoặc gõ: topic Zigbee2MQTT (zigbee2mqtt/ir/set), tuya:DEVICE_ID (cloud) hoặc localtuya:DEVICE_ID:DP.",
+          "power_sensor": "Không bắt buộc. Trên 5 W, hoặc on, là đang chạy; trạng thái được chỉnh theo đó."
+        }
+      },
+      "air": {
+        "title": "Không khí & nhiệt độ",
+        "menu_options": {
+          "climate": "Điều hoà",
+          "fan": "Quạt",
+          "air_purifier": "Lọc khí / tạo ẩm",
+          "heater": "Máy sưởi / lò sưởi"
+        }
+      },
+      "media": {
+        "title": "Giải trí",
+        "menu_options": {
+          "media_player": "TV",
+          "projector": "Máy chiếu",
+          "speaker": "Loa / soundbar",
+          "receiver": "Ampli / AV receiver",
+          "box": "Đầu thu / TV box",
+          "player": "Đầu DVD, Blu-ray, CD"
+        }
+      }
+    },
+    "progress": {
+      "press_remote": "Hãy bấm một nút trên remote. Việc tìm có thể mất một phút.",
+      "press_on": "Bấm nút BẬT (hoặc nguồn) trên remote.",
+      "press_off": "Bấm nút TẮT trên remote.",
+      "press_open": "Bấm nút MỞ (hoặc lên) trên remote.",
+      "press_close": "Bấm nút ĐÓNG (hoặc xuống) trên remote.",
+      "press_stop": "Bấm nút DỪNG trên remote."
+    },
+    "error": {
+      "offline": "Không kết nối được kho trên mạng.",
+      "unsupported_file": "File này không có nút nào dùng giao thức được hỗ trợ.",
+      "bad_source": "Không phải kho GitHub.",
+      "source_offline": "Có nguồn không đọc được.",
+      "pick_brand": "Chọn một hãng.",
+      "bad_code": "Không phải mã hoặc tệp đọc được.",
+      "bad_emitter": "Không phải đầu phát hay topic MQTT."
+    },
+    "abort": {
+      "no_emitter": "Chưa có đầu phát hồng ngoại. Hãy thêm trước, ví dụ một IR proxy ESPHome.",
+      "reconfigure_successful": "Đã lưu thay đổi."
+    },
+    "initiate_flow": {
+      "user": "Thêm thiết bị"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nút đã học",
+        "description": "Các nút: {keys}. Học xong hãy chọn Lưu.",
+        "menu_options": {
+          "learn": "Học một nút",
+          "paste": "Dán mã hoặc tệp",
+          "delete": "Xoá nút",
+          "finish": "Lưu"
+        }
+      },
+      "learn": {
+        "title": "Học một nút",
+        "data": {
+          "name": "Tên nút"
+        }
+      },
+      "silent": {
+        "title": "Không nghe thấy gì",
+        "menu_options": {
+          "learn": "Thử lại",
+          "init": "Quay lại"
+        }
+      },
+      "delete": {
+        "title": "Xoá nút",
+        "data": {
+          "keys": "Các nút"
+        }
+      },
+      "paste": {
+        "title": "Dán mã hoặc tệp",
+        "description": "Một mã (Pronto, Broadlink base64, raw), tệp Flipper .ir, tệp SmartIR .json, hoặc bản xuất từ Smart IR Hub.",
+        "data": {
+          "name": "Tên nút (khi dán một mã)",
+          "text": "Mã hoặc nội dung tệp"
+        }
+      }
+    },
+    "progress": {
+      "press_key": "Hãy bấm \"{key}\" trên remote."
+    },
+    "abort": {
+      "no_receiver": "Thiết bị này không có đầu thu IR nên không học được."
+    },
+    "error": {
+      "bad_code": "Không phải mã hoặc tệp đọc được.",
+      "name_needed": "Một mã đơn lẻ cần có tên."
+    }
+  },
+  "entity": {
+    "button": {
+      "power": {
+        "name": "Nguồn"
+      },
+      "speed_cycle": {
+        "name": "Tốc độ"
+      },
+      "oscillate": {
+        "name": "Đảo gió"
+      },
+      "timer": {
+        "name": "Hẹn giờ"
+      },
+      "rhythm": {
+        "name": "Gió tự nhiên (Rhythm)"
+      },
+      "brighten": {
+        "name": "Sáng hơn"
+      },
+      "dim": {
+        "name": "Tối hơn"
+      },
+      "colder": {
+        "name": "Trắng hơn"
+      },
+      "warmer": {
+        "name": "Ấm hơn"
+      },
+      "night": {
+        "name": "Đèn ngủ"
+      },
+      "daylight": {
+        "name": "Ánh sáng ngày"
+      },
+      "flip_state": {
+        "name": "Chỉnh lại bật/tắt (không phát IR)"
+      }
+    },
+    "event": {
+      "remote": {
+        "name": "Remote"
+      }
+    },
+    "fan": {
+      "remote_fan": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "timer": "Hẹn giờ",
+              "rhythm": "Gió tự nhiên (Rhythm)"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "sleep_timer": {
+        "name": "Hẹn giờ tắt"
+      }
+    }
+  },
+  "exceptions": {
+    "no_code": {
+      "message": "Bộ mã này không có lệnh cho {state}."
+    }
+  }
+}
